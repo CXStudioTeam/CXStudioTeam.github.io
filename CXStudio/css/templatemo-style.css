@@ -6,8 +6,6 @@ http://www.templatemo.com/tm-516-known
 
 */
 
-  @import url('https://fonts.googleapis.com/css?family=Muli:300,700|Nunito');
-
   body {
     background: #ffffff;
     font-family: 'Nunito', sans-serif;
@@ -195,9 +193,11 @@ http://www.templatemo.com/tm-516-known
     transition: 0.5s;
   }
 
-  .section-btn:hover {
+  .section-btn:hover,
+  .section-btn:focus {
     background: #ffffff;
     border-color: transparent;
+    color: #252525;
   }
 
 
@@ -515,6 +515,9 @@ http://www.templatemo.com/tm-516-known
   .courses-thumb {
     background: #f9f9f9;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
 
   .courses-top {
@@ -546,7 +549,12 @@ http://www.templatemo.com/tm-516-known
   }
 
   .courses-detail {
-    padding: 25px 25px 15px 25px;
+    flex: 1 0 auto;
+    padding: 15px 20px 12px 20px;
+  }
+
+  .courses-detail p {
+    margin-bottom: 5px;
   }
 
   .courses-detail h3 {
@@ -557,7 +565,7 @@ http://www.templatemo.com/tm-516-known
     border-top: 1px solid #f0f0f0;
     position: relative;
     clear: both;
-    padding: 15px 25px;
+    padding: 10px 20px;
   }
 
   .courses-author,
@@ -628,9 +636,22 @@ http://www.templatemo.com/tm-516-known
 
   #testimonial .item {
     background: #ffffff;
-    margin: 20px 0;
-    padding: 4em 3em;
+    margin: 10px 0;
+    padding: 1.8em 1.5em;
     text-align: left;
+  }
+
+  /* equal-height carousel cards */
+  #testimonial .owl-stage,
+  #courses .owl-stage {
+    display: flex;
+  }
+
+  #testimonial .owl-item > div,
+  #testimonial .owl-item .item,
+  #courses .owl-item > div,
+  #courses .owl-item .item {
+    height: 100%;
   }
 
   #courses .col-md-4,
@@ -645,19 +666,26 @@ http://www.templatemo.com/tm-516-known
   }
 
   .tst-rating {
-    margin-bottom: 15px;
+    margin-bottom: 0;
   }
 
-  .tst-rating .fa {
-    color: #3f51b5;
+  .tst-rating .star {
+    fill: #3f51b5;
+    width: 14px;
+    height: 14px;
+    vertical-align: baseline;
   }
 
   .tst-image,
   .tst-author {
     display: inline-block;
     vertical-align: middle;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     text-align: left;
+  }
+
+  #testimonial .item > p {
+    margin-bottom: 10px;
   }
 
   .tst-image img {
@@ -730,7 +758,27 @@ http://www.templatemo.com/tm-516-known
     border-color: #ffffff;
     color: #ffffff;
   }
-  
+
+  /* balance contact section: smaller centered image, vertically centered columns */
+  #contact .contact-image img {
+    max-height: 300px;
+    width: auto;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    #contact .row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #contact .row::before,
+    #contact .row::after {
+      display: none;
+    }
+  }
+
 
 
 

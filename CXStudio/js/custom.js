@@ -3,8 +3,8 @@
   "use strict";
 
     // PRE LOADER
-    $(window).load(function(){
-      $('.preloader').fadeOut(1000); // set duration in brackets    
+    $(window).on('load', function(){
+      $('.preloader').fadeOut(1000);
     });
 
 
@@ -41,10 +41,6 @@
       smartSpeed: 1000,
       dots: false,
       nav:true,
-      navText: [
-          '<i class="fa fa-angle-left"></i>',
-          '<i class="fa fa-angle-right"></i>'
-      ],
       responsiveClass: true,
       responsive: {
         0: {
@@ -55,6 +51,12 @@
         }
       }
     });
+
+    // Set carousel nav arrows (inline SVG)
+    var svgArrowLeft = '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>';
+    var svgArrowRight = '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>';
+    $('.owl-courses .owl-prev').html(svgArrowLeft);
+    $('.owl-courses .owl-next').html(svgArrowRight);
 
     $('.owl-client').owlCarousel({
       animateOut: 'fadeOut',
@@ -78,11 +80,18 @@
     $(function() {
       $('.custom-navbar a, #home a').on('click', function(event) {
         var $anchor = $(this);
-          $('html, body').stop().animate({
-            scrollTop: $($anchor.attr('href')).offset().top - 49
-          }, 1000);
-            event.preventDefault();
+        if ($anchor.attr('href').charAt(0) !== '#') { return; }
+        var $target = $($anchor.attr('href'));
+        if (!$target.length) { return; }
+        $('html, body').stop().animate({
+          scrollTop: $target.offset().top - 49
+        }, 1000);
+        event.preventDefault();
       });
-    });  
+    });
+
+
+    // COPYRIGHT YEAR
+    $('#copyright-year').text(new Date().getFullYear());
 
 })(jQuery);
